@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaFlow - Premium Water Reminder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">
+                <i data-lucide="droplet" class="icon-blue"></i>
+                <h1>AquaFlow</h1>
+            </div>
+            <button id="settings-btn" title="Settings">
+                <i data-lucide="settings"></i>
+            </button>
+        </header>
+
+        <main>
+            <section class="dashboard card glass">
+                <div class="progress-container">
+                    <svg class="progress-ring" width="240" height="240">
+                        <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="12"
+                            fill="transparent" r="100" cx="120" cy="120" />
+                        <circle class="progress-ring__circle" stroke="url(#gradient)" stroke-width="12"
+                            stroke-linecap="round" fill="transparent" r="100" cx="120" cy="120" />
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#7dd3fc" />
+                                <stop offset="100%" stop-color="#0ea5e9" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="progress-info">
+                        <span id="current-intake">0</span>
+                        <span class="divider">/</span>
+                        <span id="daily-goal">8</span>
+                        <p class="unit">glasses</p>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat">
+                        <span id="percent-complete">0%</span>
+                        <p>Complete</p>
+                    </div>
+                    <div class="stat">
+                        <span id="rem-glasses">8</span>
+                        <p>Remaining</p>
+                    </div>
+                </div>
+
+                <button id="drink-btn" class="btn-primary">
+                    <i data-lucide="plus"></i>
+                    Drink Water
+                </button>
+            </section>
+
+            <section class="health-tips card glass">
+                <div class="tip-header">
+                    <i data-lucide="lightbulb" class="icon-yellow"></i>
+                    <h3>Hydration Tip</h3>
+                </div>
+                <p id="tip-content">Loading tips...</p>
+            </section>
+
+            <section class="history-section">
+                <h3>Last 7 Days</h3>
+                <div id="history-list" class="history-grid">
+                    <!-- History items will be injected here -->
+                </div>
+            </section>
+        </main>
+
+        <div id="settings-modal" class="modal glass hidden">
+            <div class="modal-content card">
+                <h3>Settings</h3>
+
+                <div class="toggle-group">
+                    <span>Use Smart Goal</span>
+                    <label class="switch">
+                        <input type="checkbox" id="smart-goal-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div id="manual-goal-section" class="input-group hidden">
+                    <label for="goal-input">Daily Goal (glasses)</label>
+                    <input type="number" id="goal-input" min="1" max="50" value="8">
+                </div>
+
+                <div id="smart-goal-section">
+                    <div class="input-group">
+                        <label for="weight-input">Weight (kg)</label>
+                        <input type="number" id="weight-input" min="20" max="250" value="70">
+                    </div>
+                    <div class="input-group">
+                        <label for="activity-select">Activity Level</label>
+                        <select id="activity-select">
+                            <option value="sedentary">Sedentary</option>
+                            <option value="moderate" selected>Moderate</option>
+                            <option value="active">Active</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="weather-select">Weather</label>
+                        <select id="weather-select">
+                            <option value="cool">Cool</option>
+                            <option value="warm" selected>Warm</option>
+                            <option value="hot">Hot</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="toggle-group">
+                    <span>Hourly Reminders</span>
+                    <label class="switch">
+                        <input type="checkbox" id="reminder-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <button id="save-settings" class="btn-primary">Save Settings</button>
+                <button id="close-modal" class="btn-secondary">Close</button>
+            </div>
+        </div>
+
+        <div id="celebration-overlay" class="celebration hidden">
+            <div class="celebration-content">
+                <h1>🎉 Goal Reached!</h1>
+                <p>Stay hydrated, stay healthy!</p>
+                <button id="close-celebration" class="btn-primary">Awesome!</button>
+            </div>
+        </div>
+
+        <div class="water-drops-container">
+            <!-- Animated drops will be injected here -->
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
